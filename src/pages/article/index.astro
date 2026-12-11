@@ -1,8 +1,8 @@
 ---
-import BackendLayout from "../components/BackendLayout.astro";
-import PageHeader from "../components/PageHeader.astro";
-import Pagination from "../components/Pagination.astro";
-import { articles, categories, articleStatuses } from "../mock/admin";
+import BackendLayout from "../../components/BackendLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Pagination from "../../components/Pagination.astro";
+import { articles, categories, articleStatuses } from "../../mock/admin";
 
 const statusClass = (status: string): string => {
   if (status === "草稿") return "draft";
@@ -15,7 +15,7 @@ const statusClass = (status: string): string => {
   <PageHeader
     title="文章管理"
     description={`共 ${articles.length} 篇文章，最近更新于 2026-12-10`}
-    actions={[{ label: "新建文章", href: "/write/" }]}
+    actions={[{ label: "新建文章", href: "/article/edit/" }]}
   />
   <div class="sub">
     <form class="search">
@@ -56,7 +56,7 @@ const statusClass = (status: string): string => {
         <div class="td-10 td-cmt">{item.comments}</div>
         <div class="td-10 td-status"><span class={statusClass(item.status)}>{item.status}</span></div>
         <div class="td-10 td-action">
-          <a href="/write/" class="edit">编辑</a>
+          <a href="/article/edit/" class="edit">编辑</a>
           <a href="javascript:;" class="del">删除</a>
         </div>
       </div>
