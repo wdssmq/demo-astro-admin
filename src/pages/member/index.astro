@@ -1,0 +1,57 @@
+---
+import BackendLayout from "../../components/BackendLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Pagination from "../../components/Pagination.astro";
+import { members, memberLevels } from "../../mock/admin";
+---
+
+<BackendLayout title="用户管理">
+  <PageHeader
+    title="用户管理"
+    description={`共 ${members.length} 位用户`}
+    actions={[
+      { label: "新建用户", href: "/member/edit/" },
+      { label: "查看权限", href: "javascript:;" },
+    ]}
+  />
+  <div class="sub">
+    <form class="search">
+      <select class="edit" name="level">
+        <option value="">任意等级</option>
+        {memberLevels.map((item) => <option value={item}>{item}</option>)}
+      </select>
+      <input name="search" type="text" placeholder="请输入…" />
+      <input type="submit" class="button" value="提交" />
+    </form>
+  </div>
+  <div class="postlist">
+    <div class="tr thead">
+      <div class="td-5 td-id">ID</div>
+      <div class="td-10">等级</div>
+      <div class="td-15">用户名</div>
+      <div class="td-15">别名</div>
+      <div class="td-10">文章</div>
+      <div class="td-10">页面</div>
+      <div class="td-10">评论</div>
+      <div class="td-10">附件</div>
+      <div class="td-10 td-action">操作</div>
+    </div>
+    {members.map((item) => (
+      <div class="tr">
+        <div class="td-5 td-id">{item.id}</div>
+        <div class="td-10">{item.level}{item.god && <span class="god-mark">#</span>}</div>
+        <div class="td-15"><a href="javascript:;"><i class="icon-link-45deg"></i>{item.name}</a><span class={item.status === "正常" ? "member-status" : "member-status blocked"}>{item.status}</span></div>
+        <div class="td-15">{item.alias}</div>
+        <div class="td-10">{item.articles}</div>
+        <div class="td-10">{item.pages}</div>
+        <div class="td-10">{item.comments}</div>
+        <div class="td-10">{item.uploads}</div>
+        <div class="td-10 td-action">
+          <a href="/member/edit/" class="edit">编辑</a>
+          {!item.god && <a href="javascript:;" class="del">删除</a>}
+        </div>
+      </div>
+    ))}
+  </div>
+  <Pagination current={1} total={1} base="/member/" />
+</BackendLayout>

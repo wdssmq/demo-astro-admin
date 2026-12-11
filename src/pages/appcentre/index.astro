@@ -1,0 +1,24 @@
+---
+import BackendLayout from "../../components/BackendLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { apps } from "../../mock/admin";
+---
+
+<BackendLayout title="应用中心">
+  <PageHeader title="应用中心" description="浏览、安装与管理 Z-BlogPHP 应用" />
+  <div class="app-grid">
+    {apps.map((item) => (
+      <div class="app-card">
+        <div class="app-icon ico {item.icon}"></div>
+        <div class="app-body">
+          <h4>{item.name} <small>v{item.version}</small></h4>
+          <p class="app-author">作者：{item.author}</p>
+          <p class="app-desc">{item.note}</p>
+        </div>
+        <div class="app-action">
+          <button type="button" class="button" disabled={item.installed}>{item.installed ? "已安装" : "安装"}</button>
+        </div>
+      </div>
+    ))}
+  </div>
+</BackendLayout>

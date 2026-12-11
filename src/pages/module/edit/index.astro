@@ -1,0 +1,53 @@
+---
+import BackendLayout from "../../../components/BackendLayout.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import { moduleDraft } from "../../../mock/admin";
+---
+
+<BackendLayout title="模块编辑">
+  <PageHeader
+    title="模块编辑"
+    description="设置模块信息与链接列表"
+    actions={[{ label: "返回模块列表", href: "/module/" }]}
+  />
+  <form class="edit module_edit editform" id="edit">
+    <input id="edtID" type="hidden" name="ID" value={moduleDraft.id} />
+    <input id="edtSource" type="hidden" name="Source" value={moduleDraft.source} />
+    <input id="edtHtmlID" type="hidden" name="HtmlID" value={moduleDraft.htmlId} />
+    <input id="edtType" type="hidden" name="Type" value={moduleDraft.type} />
+    <p><span class="editinputname">标题 <em class="star">*</em></span><input id="edtName" class="edit" type="text" name="Name" size="40" value={moduleDraft.name} /></p>
+    <p>
+      <span class="editinputname">隐藏标题</span>
+      <input id="IsHideTitle" class="checkbox" type="text" name="IsHideTitle" value={moduleDraft.hideTitle} />
+    </p>
+    <p><span class="editinputname">ID <em class="star">*</em></span><input id="edtFileName" class="edit" type="text" name="FileName" value={moduleDraft.fileName} readonly={moduleDraft.source !== "user"} /></p>
+    <div id="sortable" class="link-list">
+      {moduleDraft.links.map((link) => (
+        <div class="ui-state-default">
+          <input class="edit" type="text" name="href[]" value={link.href} placeholder="地址" />
+          <input class="edit" type="text" name="content[]" value={link.text} placeholder="文本" />
+          <input class="edit" type="text" name="target[]" value={link.target} />
+          <a href="javascript:;" class="link-remove" title="删除"><i class="icon-trash"></i></a>
+        </div>
+      ))}
+    </div>
+    <p><span class="editinputname">正文</span><textarea id="Content" name="Content" rows="12">{moduleDraft.links.map((link) => link.text).join("\n")}</textarea></p>
+    <p>
+      <span class="editinputname">样式</span>
+      <label class="radio-label"><input class="radio" type="radio" name="catalog_style" value="normal" checked />普通型</label>
+      <label class="radio-label"><input class="radio" type="radio" name="catalog_style" value="tree" />树型</label>
+      <label class="radio-label"><input class="radio" type="radio" name="catalog_style" value="ul" />UL嵌套型</label>
+    </p>
+    <p><span class="editinputname">UL内LI的最大行数</span><input id="MaxLi" class="edit" type="text" name="MaxLi" value={moduleDraft.maxLi} /></p>
+    <p>
+      <span class="editinputname">禁止系统更新模块内容</span>
+      <input id="NoRefresh" class="checkbox" type="text" name="NoRefresh" value={moduleDraft.noRefresh} />
+    </p>
+    <p>
+      <span class="editinputname">自定义内容</span>
+      <input id="custom_content" class="checkbox" type="text" name="custom_content" value={moduleDraft.customContent} />
+    </p>
+    <p class="form-footer"><input type="submit" id="btnPost" class="button" value="提交" /></p>
+    <div id="response" class="editmod2"></div>
+  </form>
+</BackendLayout>

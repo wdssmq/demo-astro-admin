@@ -1,9 +1,14 @@
 ---
 import BackendLayout from "../components/BackendLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import PostEditor from "../components/PostEditor.astro";
 ---
 
 <BackendLayout title="新建文章">
-    <div class="title">
-        <h2><span>新建文章</span></h2>
-    </div>
+  <PageHeader
+    title="新建文章"
+    description="撰写文章内容并设置发布选项"
+    actions={[{ label: "返回文章列表", href: "/article/" }]}
+  />
+  <PostEditor />
 </BackendLayout>

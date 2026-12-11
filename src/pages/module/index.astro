@@ -1,0 +1,67 @@
+---
+import BackendLayout from "../../components/BackendLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { modules } from "../../mock/admin";
+
+const groups = [
+  { key: "system", label: "系统模块", note: "由程序内置，可直接拖入侧栏" },
+  { key: "user", label: "用户模块", note: "用户自建模块" },
+  { key: "plugin", label: "插件模块", note: "由已启用插件提供" },
+  { key: "theme", label: "主题模块", note: "由当前主题提供" },
+];
+
+const sidebars = [
+  { id: "side1", name: "侧栏 1" },
+  { id: "side2", name: "侧栏 2" },
+  { id: "side3", name: "侧栏 3" },
+];
+---
+
+<BackendLayout title="模块管理">
+  <PageHeader
+    title="模块管理"
+    description="拖拽模块到右侧侧栏即可调整显示位置与顺序"
+    actions={[
+      { label: "新建模块", href: "/module/edit/" },
+      { label: "导航栏", href: "/module/edit/" },
+      { label: "链接", href: "/module/edit/" },
+      { label: "收藏", href: "/module/edit/" },
+    ]}
+  />
+  <div class="module-layout">
+    <div class="widget-left">
+      {groups.map((group) => (
+        <div class="widget-list-group">
+          <div class="widget-list-header">{group.label}</div>
+          <div class="widget-list-note">{group.note}</div>
+          <div class="widget-list-content">
+            {modules.filter((item) => item.source === group.key).map((item) => (
+              <div class="widget" data-id={item.id}>
+                <span class="widget-name">{item.name}</span>
+                <span class="widget-id">{item.fileName}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="widget-right">
+      {sidebars.map((sidebar) => (
+        <div class="siderbar-list">
+          <div class="siderbar-header"><span>{sidebar.name}</span><i class="ui-icon ui-icon-triangle-1-s"></i></div>
+          <div class="siderbar-sort-list">
+            {modules.filter((item) => item.sidebar === sidebar.id).map((item) => (
+              <div class="widget" data-id={item.id}>
+                <span class="widget-name">{item.name}</span>
+                <span class="widget-id">{item.fileName} · {item.count} 条</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="form-footer">
+        <input type="submit" class="button" value="保存侧栏设置" />
+      </div>
+    </div>
+  </div>
+</BackendLayout>

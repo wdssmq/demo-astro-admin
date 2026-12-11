@@ -1,0 +1,16 @@
+---
+interface Props {
+  current?: number;
+  total?: number;
+  base?: string;
+}
+
+const { current = 1, total = 5, base = "#" } = Astro.props;
+const pages = Array.from({ length: total }, (_, index) => index + 1);
+---
+
+<p class="pagebar">
+  {pages.map((page) => (
+    page === current ? <span class="now-page">{page}</span> : <a href={`${base}?page=${page}`}>{page}</a>
+  ))}
+</p>

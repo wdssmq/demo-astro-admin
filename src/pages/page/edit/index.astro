@@ -1,0 +1,14 @@
+---
+import BackendLayout from "../../../components/BackendLayout.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import PostEditor from "../../../components/PostEditor.astro";
+---
+
+<BackendLayout title="页面编辑">
+  <PageHeader
+    title="页面编辑"
+    description="编辑页面内容与发布选项"
+    actions={[{ label: "返回页面列表", href: "/page/" }]}
+  />
+  <PostEditor isPage={true} />
+</BackendLayout>

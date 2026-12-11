@@ -1,0 +1,46 @@
+---
+import BackendLayout from "../../../components/BackendLayout.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import { categoryDraft, categoryOptions, templates } from "../../../mock/admin";
+---
+
+<BackendLayout title="分类编辑">
+  <PageHeader
+    title="分类编辑"
+    description="设置分类名称、模板与展示选项"
+    actions={[{ label: "返回分类列表", href: "/category/" }]}
+  />
+  <form class="edit category_edit editform" id="edit">
+    <input id="edtID" type="hidden" name="ID" value={categoryDraft.id} />
+    <input id="edtType" type="hidden" name="Type" value="category" />
+    <input id="edtTemplate" type="hidden" name="edtTemplate" value={categoryDraft.template} />
+    <p><span class="editinputname">名称 <em class="star">*</em></span><input id="edtName" class="edit" type="text" name="Name" size="40" value={categoryDraft.name} /></p>
+    <p><span class="editinputname">别名</span><input id="edtAlias" class="edit" type="text" name="Alias" value={categoryDraft.alias} /></p>
+    <p><span class="editinputname">排序</span><input id="edtOrder" class="edit" type="text" name="Order" value={categoryDraft.order} /></p>
+    <p>
+      <span class="editinputname">父分类</span>
+      <select id="edtParentID" class="edit" name="ParentID">
+        {categoryOptions.map((item) => <option value={item} selected={item === categoryDraft.parent}>{item}</option>)}
+      </select>
+    </p>
+    <p>
+      <span class="editinputname">模板</span>
+      <select id="cmbTemplate" class="edit" name="Template">
+        {templates.map((item) => <option value={item} selected={item === categoryDraft.template}>{item}</option>)}
+      </select>
+    </p>
+    <p>
+      <span class="editinputname">该分类文章的默认模板</span>
+      <select id="cmbLogTemplate" class="edit" name="LogTemplate">
+        {templates.map((item) => <option value={item} selected={item === categoryDraft.logTemplate}>{item}</option>)}
+      </select>
+    </p>
+    <p><span class="editinputname">摘要</span><textarea id="edtIntro" name="Intro" rows="6">{categoryDraft.intro}</textarea></p>
+    <p>
+      <span class="editinputname">加入导航栏菜单</span>
+      <input id="edtAddNavbar" class="checkbox" type="text" name="AddNavbar" value={categoryDraft.addNavbar} />
+    </p>
+    <p class="form-footer"><input type="submit" id="btnPost" class="button" value="提交" /></p>
+    <div id="response" class="editmod2"></div>
+  </form>
+</BackendLayout>

@@ -1,0 +1,58 @@
+---
+import BackendLayout from "../../components/BackendLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { settingTabs } from "../../mock/admin";
+---
+
+<BackendLayout title="系统设置">
+  <PageHeader
+    title="系统设置"
+    description="配置站点、全局、页面、评论、后台、API 与 AI 相关选项"
+    actions={[{ label: "清空缓存", href: "javascript:;" }]}
+  />
+  <form class="content-box" id="edit">
+    <div class="content-box-header">
+      <ul class="content-box-tabs">
+        {settingTabs.map((tab, index) => (
+          <li><a href={`#${tab.id}`} class={index === 0 ? "default-tab current" : ""}>{tab.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div class="content-box-content">
+      {settingTabs.map((tab, index) => (
+        <div id={tab.id} class={index === 0 ? "tab-content default-tab" : "tab-content"}>
+          <table class="tableFull table_hover table_striped">
+            <tbody>
+              {tab.fields.map((field) => (
+                <tr>
+                  <td class="td20">{field.label}</td>
+                  <td>
+                    {field.type === "textarea" ? (
+                      <textarea name={field.name} class="textarea-90" rows="4">{field.value}</textarea>
+                    ) : field.type === "select" ? (
+                      <select name={field.name} class="select-90">
+                        {field.options.map((option) => (
+                          <option value={option} selected={option === field.value}>{option}</option>
+                        ))}
+                      </select>
+                    ) : field.type === "checkbox" ? (
+                      <span class="switch-field">
+                        <input class="checkbox" type="text" name={field.name} value={field.value} readonly />
+                        <span class={field.value === 1 ? "imgcheck imgcheck-on" : "imgcheck"}></span>
+                      </span>
+                    ) : (
+                      <input name={field.name} class="input-90" type="text" value={field.value} readonly={field.readonly} />
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+    <div class="form-footer">
+      <input type="submit" class="button" value="提交" />
+    </div>
+  </form>
+</BackendLayout>

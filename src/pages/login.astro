@@ -1,0 +1,48 @@
+---
+import "../styles/style.less";
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>登录 - Z-BlogPHP 后台</title>
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body class="admin-login body-login">
+    <main class="login-container login">
+      <form class="login-form" method="post" action="#">
+        <h2>登录</h2>
+        <input type="hidden" name="csrfToken" value="mock-csrf-token" />
+        <dl>
+          <dd class="username">
+            <label for="edtUserName">用户名</label>
+            <input id="edtUserName" type="text" name="username" size="20" tabindex="1" value="拓源主题" />
+          </dd>
+          <dd class="password">
+            <label for="edtPassWord">密码</label>
+            <input id="edtPassWord" type="password" name="password" size="20" tabindex="2" />
+          </dd>
+          <dd class="validcode">
+            <label for="edtValidcode">验证码</label>
+            <input id="edtValidcode" type="text" name="validcode" maxlength="4" tabindex="10" />
+            <span class="captcha-img" title="点击刷新">8K2M</span>
+          </dd>
+          <dd class="checkbox">
+            <label><input id="chkRemember" type="checkbox" tabindex="98" checked />保持登录</label>
+          </dd>
+          <dd class="submit">
+            <input id="btnPost" type="submit" class="button" tabindex="99" value="登录" />
+          </dd>
+        </dl>
+        <input type="hidden" id="username" name="username_hash" value="" />
+        <input type="hidden" id="password" name="password_hash" value="" />
+        <input type="hidden" id="savedate" name="savedate" value="30" />
+      </form>
+      <p class="login-back"><a href="/">返回后台首页</a></p>
+    </main>
+    <script src="/scripts/jquery-latest.min.js" is:inline></script>
+    <script src="/scripts/common.js" is:inline></script>
+  </body>
+</html>

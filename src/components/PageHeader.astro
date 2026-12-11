@@ -1,0 +1,33 @@
+---
+interface Action {
+  label: string;
+  href: string;
+  icon?: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  actions?: Action[];
+}
+
+const { title, description, actions = [] } = Astro.props;
+---
+
+<div class="title">
+  <h2>
+    <span>{title}</span>
+    {
+      actions.length > 0 && (
+        <ul id="topmenu">
+          {actions.map((action) => (
+            <li>
+              <a href={action.href} class={action.icon ? `m-left ${action.icon}` : "m-left"}>{action.label}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </h2>
+  {description && <p>{description}</p>}
+</div>

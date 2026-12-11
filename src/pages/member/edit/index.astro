@@ -1,0 +1,44 @@
+---
+import BackendLayout from "../../../components/BackendLayout.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import { memberDraft, memberLevels, memberStatuses, templates } from "../../../mock/admin";
+---
+
+<BackendLayout title="用户编辑">
+  <PageHeader
+    title="用户编辑"
+    description="编辑用户资料、权限与状态"
+    actions={[{ label: "返回用户列表", href: "/member/" }]}
+  />
+  <form class="edit member_edit editform" id="edit">
+    <input id="edtID" type="hidden" name="ID" value={memberDraft.id} />
+    <p>
+      <span class="editinputname">用户级别</span>
+      <select id="cmbLevel" class="edit" name="Level">
+        {memberLevels.map((item) => <option value={item} selected={item === memberDraft.level}>{item}</option>)}
+      </select>
+    </p>
+    <p>
+      <span class="editinputname">状态</span>
+      {memberStatuses.map((item) => (
+        <label class="radio-label"><input class="radio" type="radio" name="Status" value={item} checked={item === memberDraft.status} />{item}</label>
+      ))}
+    </p>
+    <p><span class="editinputname">名称 <em class="star">*</em></span><input id="edtName" class="edit" type="text" name="Name" size="40" value={memberDraft.name} /></p>
+    <p><span class="editinputname">密码</span><input id="edtPassword" class="edit" type="password" name="Password" autocomplete="off" /></p>
+    <p><span class="editinputname">确认密码</span><input id="edtPasswordRe" class="edit" type="password" name="PasswordRe" autocomplete="off" /></p>
+    <p><span class="editinputname">邮箱 <em class="star">*</em></span><input id="edtEmail" class="edit" type="text" name="Email" value={memberDraft.email} /></p>
+    <p><span class="editinputname">别名</span><input id="edtAlias" class="edit" type="text" name="Alias" value={memberDraft.alias} /></p>
+    <p><span class="editinputname">主页</span><input id="edtHomePage" class="edit" type="text" name="HomePage" value={memberDraft.homePage} /></p>
+    <p><span class="editinputname">摘要</span><textarea id="edtIntro" name="Intro" rows="6">{memberDraft.intro}</textarea></p>
+    <p>
+      <span class="editinputname">模板</span>
+      <select id="cmbTemplate" class="edit" name="Template">
+        {templates.map((item) => <option value={item} selected={item === memberDraft.template}>{item}</option>)}
+      </select>
+    </p>
+    <p><span class="editinputname">默认头像</span><span class="edit-hint">{memberDraft.avatar}</span></p>
+    <p class="form-footer"><input type="submit" id="btnPost" class="button" value="提交" /></p>
+    <div id="response" class="editmod2"></div>
+  </form>
+</BackendLayout>

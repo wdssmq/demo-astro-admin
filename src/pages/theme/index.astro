@@ -1,0 +1,46 @@
+---
+import BackendLayout from "../../components/BackendLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { themes } from "../../mock/admin";
+---
+
+<BackendLayout title="主题管理">
+  <PageHeader title="主题管理" description={`已安装 ${themes.length} 套主题`} />
+  <form class="postlist theme-list" id="frmTheme">
+    <div class="tr thead">
+      <div class="td-10 theme-img">预览</div>
+      <div class="td-full td-author">介绍</div>
+      <div class="td-20 td-action">操作</div>
+    </div>
+    {themes.map((item) => (
+      <div class="tr">
+        <div class="td-10 theme-img">
+          <div class="theme-shot"><span>{item.name}</span></div>
+        </div>
+        <div class="td-full td-title theme-info">
+          <h4>{item.name} <small>#{item.id}</small></h4>
+          <p class="theme-meta">作者：<a href="javascript:;">{item.author}</a> · 版本 {item.version}</p>
+          <p class="theme-desc">{item.description}</p>
+        </div>
+        <div class="td-20 td-action theme {item.active ? "theme-now" : "theme-other"}">
+          <div class="theme-style">
+            {item.styles.length > 1 && (
+              <select class="edit" name={`style_${item.id}`}>
+                {item.styles.map((style) => (
+                  <option value={style} selected={style === item.currentStyle}>{style}</option>
+                ))}
+              </select>
+            )}
+            {item.active ? (
+              <button type="button" class="button" disabled={item.styles.length === 1}>
+                {item.styles.length > 1 ? "切换样式" : "已启用"}
+              </button>
+            ) : (
+              <button type="button" class="button theme-activate">启用</button>
+            )}
+          </div>
+        </div>
+      </div>
+    ))}
+  </form>
+</BackendLayout>

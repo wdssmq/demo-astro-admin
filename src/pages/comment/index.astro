@@ -1,0 +1,59 @@
+---
+import BackendLayout from "../../components/BackendLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { comments } from "../../mock/admin";
+---
+
+<BackendLayout title="评论管理">
+  <PageHeader title="评论管理" description={`共 ${comments.length} 条评论，待审核 ${comments.filter((item) => !item.checked).length} 条`} />
+  <div class="sub">
+    <form class="search">
+      <span class="search-label">搜索：</span>
+      <input name="search" type="text" placeholder="请输入…" />
+      <input type="submit" class="button" value="提交" />
+    </form>
+  </div>
+  <div class="postlist">
+    <div class="tr thead">
+      <div class="td-5 td-id">ID</div>
+      <div class="td-5">上层ID</div>
+      <div class="td-15">名称</div>
+      <div class="td-15">正文</div>
+      <div class="td-10">文章</div>
+      <div class="td-10">日期</div>
+      <div class="td-10">操作</div>
+      <div class="td-5 tdCenter"><a href="javascript:;">全选</a></div>
+    </div>
+  </div>
+  <table class="tableFull tableBorder tableBorder-thcenter table_hover table_striped">
+    <tbody>
+      {comments.map((item) => (
+        <tr>
+          <td class="td5"><a href="javascript:;" title={`查看评论ID=${item.id}`}>{item.id}</a></td>
+          <td class="td5">{item.parent > 0 ? <a href="javascript:;" title={`查看评论ID=${item.parent}`}>{item.parent}</a> : "-"}</td>
+          <td class="td15"><span class="cmt-note" title={`邮箱:${item.email}`}><a href={`mailto:${item.email}`}>{item.author}</a></span></td>
+          <td class="td15">
+            <div class="cmt-content"><i class={item.post ? "icon-link-45deg" : "icon-trash"}></i>{item.content}</div>
+          </td>
+          <td class="td10">{item.post}</td>
+          <td class="td10">{item.date}</td>
+          <td class="td10 tdCenter">
+            <a href="javascript:;" title="删除" class="icon-link"><i class="icon-trash"></i></a>
+            <a href="javascript:;" title={item.checked ? "审核" : "通过"} class="icon-link"><i class={item.checked ? "icon-shield-fill-x" : "icon-shield-fill-check"}></i></a>
+          </td>
+          <td class="td5 tdCenter"><input type="checkbox" name="id[]" value={item.id} /></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="pagebar">
+    <span class="now-page">1</span>
+    <a href="javascript:;">2</a>
+    <a href="javascript:;">下一页</a>
+    <a href="javascript:;">尾页</a>
+  </p>
+  <div class="batch-bar">
+    <input type="submit" class="button" value="通过所选项目" />
+    <input type="submit" class="button" value="删除所选项目" />
+  </div>
+</BackendLayout>

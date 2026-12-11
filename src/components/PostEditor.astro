@@ -1,0 +1,149 @@
+---
+import { articleDraft, articleStatuses, templates, categoryOptions } from "../mock/admin";
+
+interface Props {
+  isPage?: boolean;
+}
+
+const { isPage = false } = Astro.props;
+const post = articleDraft;
+const statusOptions = articleStatuses;
+---
+
+<form id="edit" class="edit post-edit" action="#">
+  <input type="hidden" name="ID" value={post.id} />
+  <input type="hidden" name="Type" value={isPage ? "page" : post.type} />
+
+  <div class="edit-main">
+    <div id="titleheader" class="editmod">
+      <label class="editinputname">标题</label>
+      <input id="edtTitle" class="edit" type="text" name="Title" value={post.title} />
+    </div>
+    <div id="alias" class="editmod">
+      <label class="editinputname">别名</label>
+      <input id="edtAlias" class="edit" type="text" name="Alias" maxlength="250" value={post.alias} />
+    </div>
+    {!isPage && (
+      <div id="tags" class="editmod">
+        <label class="editinputname">标签</label>
+        <input id="edtTag" class="edit" type="text" name="Tag" value={post.tags} />
+        <span class="edit-hint">(逗号分割) <a href="javascript:;">显示常用标签</a></span>
+      </div>
+    )}
+    <div id="ulTag" class="editmod2 hidden">
+      <div>常用标签：Z-BlogPHP、Astro、前端、PHP、模板</div>
+    </div>
+
+    <div id="divContent">
+      <div id="cheader">
+        <label class="editinputname">正文</label>
+        <span id="timemsg">自动保存：已开启</span>
+        <span id="msg">字数：0</span>
+      </div>
+      <div class="editor-toolbar">
+        <button type="button" title="撤销">↶</button>
+        <button type="button" title="重做">↷</button>
+        <button type="button" title="加粗"><strong>B</strong></button>
+        <button type="button" title="斜体"><em>I</em></button>
+        <button type="button" title="链接">🔗</button>
+        <button type="button" title="图片">🖼</button>
+        <button type="button" title="代码块">&lt;/&gt;</button>
+        <button type="button" title="表格">▦</button>
+        <button type="button" title="源码">⌘</button>
+        <button type="button" class="ai-tool" title="AI 写作助手">🤖 AI 写作</button>
+      </div>
+      <div id="carea">
+        <textarea id="editor_content" name="Content" class="editor-textarea" rows="14">{post.content}</textarea>
+      </div>
+    </div>
+
+    <div id="insertintro" class="editmod2">
+      * 在正文插入首条分隔符可自动生成摘要，也可以 <a href="javascript:;">自动生成摘要</a>
+    </div>
+    <div id="divIntro" class="editmod2">
+      <label class="editinputname">摘要</label>
+      <textarea id="editor_intro" name="Intro" class="edit" rows="4">{post.intro}</textarea>
+    </div>
+    <div id="response" class="editmod2"></div>
+  </div>
+
+  <div id="divEditRight">
+    <div id="divEditPost">
+      <div class="divBox">
+        <div class="divFloat">
+          <div id="post" class="editmod">
+            <input type="submit" id="btnPost" class="button" value="提交" />
+          </div>
+          {!isPage && (
+            <div id="cate" class="editmod">
+              <label class="editinputname">分类</label>
+              <select id="cmbCateID" class="edit" name="CateID">
+                {categoryOptions.map((item) => (
+                  <option value={item} selected={item === post.category}>{item}</option>
+                ))}
+              </select>
+            </div>
+          )}
+          <div id="level" class="editmod">
+            <label class="editinputname">状态</label>
+            <select id="cmbPostStatus" class="edit" name="Status">
+              {statusOptions.map((item) => (
+                <option value={item} selected={item === post.status}>{item}</option>
+              ))}
+            </select>
+          </div>
+          <div id="template" class="editmod">
+            <label class="editinputname">模板</label>
+            <select id="cmbTemplate" class="edit" name="Template">
+              {templates.map((item) => (
+                <option value={item} selected={item === post.template}>{item}</option>
+              ))}
+            </select>
+          </div>
+          <div id="user" class="editmod">
+            <label class="editinputname">作者</label>
+            <input id="cmbUser" class="edit" type="text" name="AuthorID" value={post.author} />
+          </div>
+          <div id="newdatetime" class="editmod">
+            <label class="editinputname">日期</label>
+            <input id="edtDateTime" class="edit" type="text" name="PostTime" value={post.date} />
+          </div>
+          {!isPage && (
+            <div id="istop" class="editmod">
+              <label class="editinputname">置顶</label>
+              <select id="edtIstopType" class="edit off-hide" name="IsTop">
+                <option value="0" selected={post.top === "0"}>不置顶</option>
+                <option value="1" selected={post.top === "1"}>置顶</option>
+              </select>
+            </div>
+          )}
+          <div id="islock" class="editmod">
+            <label class="editinputname">禁止评论</label>
+            <input id="edtIslock" class="checkbox" type="text" name="IsLock" value={post.lock} />
+          </div>
+          {isPage && (
+            <div id="AddNavbar" class="editmod">
+              <label class="editinputname">加入导航栏菜单</label>
+              <input id="edtAddNavbar" class="checkbox" type="text" name="AddNavbar" value="0" />
+            </div>
+          )}
+          <div id="response3" class="editmod"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="divEditAIHelper">
+    <div id="yt-ai-helper-btn" title="AI 写作助手">🤖</div>
+    <div id="yt-ai-helper-box">
+      <div id="yt-ai-header"><strong>AI 写作助手</strong><span class="ai-close">×</span></div>
+      <div id="yt-ai-messages">
+        <div class="ai-msg">你好！我是你的 AI 写作助手，有什么可以帮你的吗？</div>
+      </div>
+      <div id="yt-ai-input-area">
+        <textarea id="yt-ai-input" placeholder="输入你的要求..."></textarea>
+        <button id="yt-ai-send" type="button" class="button">发送</button>
+      </div>
+    </div>
+  </div>
+</form>

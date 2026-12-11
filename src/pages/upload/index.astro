@@ -1,0 +1,42 @@
+---
+import BackendLayout from "../../components/BackendLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import Pagination from "../../components/Pagination.astro";
+import { uploads } from "../../mock/admin";
+---
+
+<BackendLayout title="附件管理">
+  <PageHeader title="附件管理" description={`共 ${uploads.length} 个附件`} />
+  <div class="sub">
+    <form class="search">
+      <span class="search-label">选择需要上传的文件：</span>
+      <input type="file" name="file" size="48" />
+      <label><input type="checkbox" name="auto_rename" checked />自动重命名文件名</label>
+      <input type="submit" class="button" value="提交" />
+      <input class="button" type="reset" value="重置" />
+    </form>
+  </div>
+  <div class="postlist">
+    <div class="tr thead">
+      <div class="td-5 td-id">ID</div>
+      <div class="td-10">作者</div>
+      <div class="td-30">名称</div>
+      <div class="td-15 td-date">日期</div>
+      <div class="td-10">大小</div>
+      <div class="td-10">类型</div>
+      <div class="td-10 td-action">操作</div>
+    </div>
+    {uploads.map((item) => (
+      <div class="tr">
+        <div class="td-5 td-id">{item.id}</div>
+        <div class="td-10">{item.author}</div>
+        <div class="td-30"><a href="javascript:;">{item.name}</a></div>
+        <div class="td-15 td-date">{item.date}</div>
+        <div class="td-10">{item.size}</div>
+        <div class="td-10">{item.type}</div>
+        <div class="td-10 td-action"><a href="javascript:;" class="del">删除</a></div>
+      </div>
+    ))}
+  </div>
+  <Pagination current={1} total={2} base="/upload/" />
+</BackendLayout>

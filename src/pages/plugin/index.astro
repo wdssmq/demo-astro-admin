@@ -1,0 +1,36 @@
+---
+import BackendLayout from "../../components/BackendLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { plugins } from "../../mock/admin";
+---
+
+<BackendLayout title="插件管理">
+  <PageHeader title="插件管理" description={`已安装 ${plugins.length} 个插件，启用 ${plugins.filter((item) => item.enabled).length} 个`} />
+  <div class="postlist">
+    <div class="tr thead">
+      <div class="td-5"></div>
+      <div class="td-full">名称</div>
+      <div class="td-15 td-author">作者</div>
+      <div class="td-10">日期</div>
+      <div class="td-full td-action">操作</div>
+    </div>
+    {plugins.map((item) => (
+      <div class="tr">
+        <div class={item.enabled ? "td-5 plugin plugin-on" : "td-5 plugin"}>
+          <span class="plugin-logo ico ico-plugin"></span>
+        </div>
+        <div class="td-full"><span class="plugin-note" title={item.note}>{item.name} <small>v{item.version}</small></span></div>
+        <div class="td-15 td-author"><a href="javascript:;">{item.author}</a></div>
+        <div class="td-10">{item.date}</div>
+        <div class="td-full td-action">
+          {item.enabled ? (
+            <a href="javascript:;" class="btn-icon btn-disable" title="关闭" data-pluginid={item.id}>⏻</a>
+          ) : (
+            <a href="javascript:;" class="btn-icon btn-enable" title="启用" data-pluginid={item.id}>⏻</a>
+          )}
+          {item.enabled && item.manage && <a href="javascript:;" class="btn-icon btn-manage" title="配置" data-pluginid={item.id}>⚙</a>}
+        </div>
+      </div>
+    ))}
+  </div>
+</BackendLayout>

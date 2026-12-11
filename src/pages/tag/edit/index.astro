@@ -1,0 +1,32 @@
+---
+import BackendLayout from "../../../components/BackendLayout.astro";
+import PageHeader from "../../../components/PageHeader.astro";
+import { tagDraft, templates } from "../../../mock/admin";
+---
+
+<BackendLayout title="标签编辑">
+  <PageHeader
+    title="标签编辑"
+    description="设置标签名称、模板与展示选项"
+    actions={[{ label: "返回标签列表", href: "/tag/" }]}
+  />
+  <form class="edit tag_edit editform" id="edit">
+    <input type="hidden" name="ID" value={tagDraft.id} />
+    <input type="hidden" name="Type" value="tag" />
+    <p><span class="editinputname">名称 <em class="star">*</em></span><input id="edtName" class="edit" type="text" name="Name" size="40" value={tagDraft.name} /></p>
+    <p><span class="editinputname">别名</span><input id="edtAlias" class="edit" type="text" name="Alias" value={tagDraft.alias} /></p>
+    <p>
+      <span class="editinputname">模板</span>
+      <select id="cmbTemplate" class="edit" name="Template">
+        {templates.map((item) => <option value={item} selected={item === tagDraft.template}>{item}</option>)}
+      </select>
+    </p>
+    <p><span class="editinputname">摘要</span><textarea id="edtIntro" name="Intro" rows="6">{tagDraft.intro}</textarea></p>
+    <p>
+      <span class="editinputname">加入导航栏菜单</span>
+      <input id="edtAddNavbar" class="checkbox" type="text" name="AddNavbar" value={tagDraft.addNavbar} />
+    </p>
+    <p class="form-footer"><input type="submit" id="btnPost" class="button" value="提交" /></p>
+    <div id="response" class="editmod2"></div>
+  </form>
+</BackendLayout>

@@ -1,9 +1,66 @@
 ---
 import BackendLayout from "../components/BackendLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Pagination from "../components/Pagination.astro";
+import { articles, categories, articleStatuses } from "../mock/admin";
+
+const statusClass = (status: string): string => {
+  if (status === "草稿") return "draft";
+  if (status === "审核") return "review";
+  return "";
+};
 ---
 
 <BackendLayout title="文章管理">
-    <div class="title">
-        <h2><span>新建文章</span></h2>
+  <PageHeader
+    title="文章管理"
+    description={`共 ${articles.length} 篇文章，最近更新于 2026-12-10`}
+    actions={[{ label: "新建文章", href: "/write/" }]}
+  />
+  <div class="sub">
+    <form class="search">
+      <select class="edit" name="category">
+        <option value="">所有分类</option>
+        {categories.map((item) => <option value={item.id}>{item.name}</option>)}
+      </select>
+      <select class="edit" name="status">
+        <option value="">所有类型</option>
+        {articleStatuses.map((item) => <option value={item}>{item}</option>)}
+      </select>
+      <label><input type="checkbox" name="istop" value="True" />置顶</label>
+      <input name="search" type="text" placeholder="请输入…" />
+      <input type="submit" class="button" value="提交" />
+    </form>
+  </div>
+  <div class="postlist">
+    <div class="tr thead">
+      <div class="td-5 td-id">ID</div>
+      <div class="td-10 td-cate">分类</div>
+      <div class="td-10 td-author">作者</div>
+      <div class="td-full td-title">标题</div>
+      <div class="td-20 td-date">日期</div>
+      <div class="td-10 td-cmt">评论</div>
+      <div class="td-10 td-status">状态</div>
+      <div class="td-10 td-action">操作</div>
     </div>
+    {articles.map((item) => (
+      <div class="tr">
+        <div class="td-5 td-id">{item.id}</div>
+        <div class="td-10 td-cate"><a href="/category/">{item.category}</a></div>
+        <div class="td-10 td-author"><a href="/member/">{item.author}</a></div>
+        <div class="td-full td-title">
+          <a href="javascript:;">{item.title}</a>
+          {item.top && <span class="top-mark">置顶</span>}
+        </div>
+        <div class="td-20 td-date">{item.date}</div>
+        <div class="td-10 td-cmt">{item.comments}</div>
+        <div class="td-10 td-status"><span class={statusClass(item.status)}>{item.status}</span></div>
+        <div class="td-10 td-action">
+          <a href="/write/" class="edit">编辑</a>
+          <a href="javascript:;" class="del">删除</a>
+        </div>
+      </div>
+    ))}
+  </div>
+  <Pagination current={1} total={4} base="/article/" />
 </BackendLayout>
